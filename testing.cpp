@@ -3,117 +3,146 @@
 // #include <string>
 // using namespace std;
 
-// class Student {
-//   private:
-//     int id;
-//     string name;
+// // class Student {
+// //   private:
+// //     int id;
+// //     string name;
 
-//   public:
-//     // Parameterized constructor
-//     Student(int i, string n) {
-//         id = i;
-//         name = n;
-//     }
+// //   public:
+// //     // Parameterized constructor
+// //     Student(int i, string n) {
+// //         id = i;
+// //         name = n;
+// //     }
 
-//     // Copy constructor
-//     Student(const Student &s) {
-//         id = s.id;
-//         name = s.name;
-//     }
+// //     // Copy constructor
+// //     Student(const Student &s) {
+// //         id = s.id;
+// //         name = s.name;
+// //     }
 
-//     void display() {
-//         cout << "ID: " << id << endl;
-//         cout << "Name: " << name << endl;
-//     }
-// };
+// //     void display() {
+// //         cout << "ID: " << id << endl;
+// //         cout << "Name: " << name << endl;
+// //     }
+// // };
 
-// int main() {
-//     Student s1(101, "Aarsh");
+// // int main() {
+// //     Student s1(101, "Aarsh");
 
-//     // Copy constructor is called
-//     Student s2(s1);
-//     Student s3(s1);
+// //     // Copy constructor is called
+// //     Student s2(s1);
+// //     Student s3(s1);
 
-//     cout << "Original Object:" << endl;
-//     s1.display();
+// //     cout << "Original Object:" << endl;
+// //     s1.display();
 
-//     cout << "\nCopied Object:" << endl;
-//     s2.display();
-//     cout << "\nCopied Object:" << endl;
-//     s3.display();
+// //     cout << "\nCopied Object:" << endl;
+// //     s2.display();
+// //     cout << "\nCopied Object:" << endl;
+// //     s3.display();
 
-//     return 0;
+// //     return 0;
+// // }
+
+// // #include <iostream>
+// // using namespace std;
+
+// // class Student {
+// //   private:
+// //     int id;
+// //     static int count; // Static data member
+
+// //   public:
+// //     Student(int i) {
+// //         id = i;
+// //         count++;
+// //     }
+
+// //     void display() { cout << "Student ID: " << id << endl; }
+
+// //     // Static member function
+// //     static void showCount() { cout << "Total Students: " << count << endl;
 // }
+// // };
 
-// #include <iostream>
-// using namespace std;
+// // // Definition of static data member
+// // int Student::count = 0;
 
-// class Student {
-//   private:
-//     int id;
-//     static int count; // Static data member
+// // int main() {
+// //     Student s1(101);
+// //     Student s2(102);
+// //     Student s3(103);
 
-//   public:
-//     Student(int i) {
-//         id = i;
-//         count++;
-//     }
+// //     s1.display();
+// //     s2.display();
+// //     s3.display();
 
-//     void display() { cout << "Student ID: " << id << endl; }
+// //     Student::showCount();
 
-//     // Static member function
-//     static void showCount() { cout << "Total Students: " << count << endl; }
-// };
+// //     return 0;
+// // }
 
-// // Definition of static data member
-// int Student::count = 0;
+// // #include <iostream>
+// // #include <vector>
+// // using namespace std;
+// // int main() {
+// //     vector<int> nums = {4, 1, 2, 1, 2};
+// // 	// vector<int> nums = {1, 0, 1};
+// // 	// int index_to_remove = 2;
+
+// //     // cout << "capacity: " << nums.capacity() << endl;
+// //     // for (int i = 0; i < nums.size(); i++) {
+// //     //     if (i == index_to_remove)
+// //     //         nums.erase(nums.begin() + index_to_remove);
+// //     //     cout << nums.size() << endl;
+// //     // }
+// //     // cout << "capacity: " << nums.capacity() << endl;
+
+// //     for (int i = 0, j = nums.size() - 1; i < nums.size(); i++) {
+// //         if (nums[i] == nums[j]) {
+// //             nums.erase(nums.begin() + i);
+// //             nums.erase(nums.begin() + j);
+// //         }
+// //     }
+// // 	cout << nums[0];
+
+// //     return 0;
+// // }
 
 // int main() {
-//     Student s1(101);
-//     Student s2(102);
-//     Student s3(103);
+//     // int a = 3.14;
+//     // int b = 22.31;
+//     // float answer = b % a;
+//     // std::cout << answer;
 
-//     s1.display();
-//     s2.display();
-//     s3.display();
+//     // int x = 10;
+//     // int y;
+//     // y = -x;
+//     // cout << y;
 
-//     Student::showCount();
+//     // int x = 1;
+//     // auto inc = [x]() mutable { return ++x; };
+//     // cout << inc() << " " << inc() << " " << x;
 
-//     return 0;
-// }
-
-// #include <iostream>
-// #include <vector>
-// using namespace std;
-// int main() {
-//     vector<int> nums = {4, 1, 2, 1, 2};
-// 	// vector<int> nums = {1, 0, 1};
-// 	// int index_to_remove = 2;
-
-//     // cout << "capacity: " << nums.capacity() << endl;
-//     // for (int i = 0; i < nums.size(); i++) {
-//     //     if (i == index_to_remove)
-//     //         nums.erase(nums.begin() + index_to_remove);
-//     //     cout << nums.size() << endl;
-//     // }
-//     // cout << "capacity: " << nums.capacity() << endl;
-
-//     for (int i = 0, j = nums.size() - 1; i < nums.size(); i++) {
-//         if (nums[i] == nums[j]) {
-//             nums.erase(nums.begin() + i);
-//             nums.erase(nums.begin() + j);
-//         }
-//     }
-// 	cout << nums[0];
+//     int x = 5;
+//     auto f = [=]() mutable {
+//         x += 1;
+//         return x;
+//     };
+//     cout << f();
 
 //     return 0;
 // }
 
 #include <iostream>
+using namespace std;
+
+template <int N> int getVal() { return N * 2; }
+
 int main() {
-    int a = 3.14;
-    int b = 22.31;
-    float answer = b % a;
-    std::cout << answer;
+    constexpr int k = 5; // Must be constexpr (or const int for integral types)
+    int j = getVal<k>(); // Prints 10
+    cout << j;
     return 0;
 }
