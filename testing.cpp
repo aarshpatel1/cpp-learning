@@ -1,7 +1,5 @@
-
-// #include <iostream>
-// #include <string>
-// using namespace std;
+#include <bits/stdc++.h>
+using namespace std;
 
 // // class Student {
 // //   private:
@@ -135,14 +133,25 @@
 //     return 0;
 // }
 
-#include <iostream>
-using namespace std;
+// template <int N> int getVal() { return N * 2; }
 
-template <int N> int getVal() { return N * 2; }
+// int main() {
+//     constexpr int k = 5; // Must be constexpr (or const int for integral
+//     types) int j = getVal<k>(); // Prints 10 cout << j; return 0;
+// }
+
+class Animal {
+  public:
+    virtual void sound() { cout << "Animal sound" << endl; }
+};
+
+class Dog : public Animal {
+  public:
+    void sound(int x) { cout << "Bark" << endl; }
+};
 
 int main() {
-    constexpr int k = 5; // Must be constexpr (or const int for integral types)
-    int j = getVal<k>(); // Prints 10
-    cout << j;
+    Animal *a = new Dog();
+    a->sound();
     return 0;
 }
