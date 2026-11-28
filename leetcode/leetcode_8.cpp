@@ -6,6 +6,11 @@ using namespace std;
 
 class Solution {
   public:
+    int clampToInt(long long val) {
+        constexpr long long minInt = std::numeric_limits<int>::min();
+        constexpr long long maxInt = std::numeric_limits<int>::max();
+        return static_cast<int>(std::clamp(val, minInt, maxInt));
+    }
     bool willMulOverflow(int a, int b = 10) {
         if (a == 0 || b == 0)
             return false;
@@ -25,6 +30,7 @@ class Solution {
         bool string_start = false, is_negative = false;
         for (char i : s) {
             if (i == ' ') {
+                
                 continue;
             } else if (i == '-' && string_start == false) {
                 string_start = true;
@@ -41,11 +47,15 @@ class Solution {
                 break;
             }
         }
-        // cout << temp << endl;
+        cout << temp << endl;
         int answer = 0;
         for (char i : temp) {
             if (willMulOverflow(answer, 10)) {
-                answer = -2147483648;
+                if (is_negative)
+                    answer = -2147483648;
+                else
+                    answer = 2147483647;
+                // answer = clampToInt(answer);
             } else {
                 answer *= 10;
                 answer += i - 48;
@@ -70,15 +80,16 @@ int main() {
     // string s = "1337c0d3";
     // string s = "0-1";
     Solution solution;
-    cout << solution.myAtoi("43") << endl;
+    // cout << solution.myAtoi("43") << endl;
     cout << solution.myAtoi(" -042") << endl;
-    cout << solution.myAtoi("1337c0d3") << endl;
-    cout << solution.myAtoi("0-1") << endl;
-    cout << solution.myAtoi("-91283472332") << endl;
-    cout << solution.myAtoi("+1") << endl;
-    cout << solution.myAtoi("+-12") << endl;
-    cout << solution.myAtoi("-+12") << endl;
+    // cout << solution.myAtoi("1337c0d3") << endl;
+    // cout << solution.myAtoi("0-1") << endl;
+    // cout << solution.myAtoi("-91283472332") << endl;
+    // cout << solution.myAtoi("+1") << endl;
+    // cout << solution.myAtoi("+-12") << endl;
     // cout << solution.myAtoi("-+12") << endl;
+    // cout << solution.myAtoi("21474836460") << endl;
+    cout << solution.myAtoi("   +0 123") << endl;
 
     return 0;
 }
