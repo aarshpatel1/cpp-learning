@@ -140,18 +140,27 @@ using namespace std;
 //     types) int j = getVal<k>(); // Prints 10 cout << j; return 0;
 // }
 
-class Animal {
-  public:
-    virtual void sound() { cout << "Animal sound" << endl; }
-};
+// class Animal {
+//   public:
+//     virtual void sound() { cout << "Animal sound" << endl; }
+// };
 
-class Dog : public Animal {
-  public:
-    void sound(int x) { cout << "Bark" << endl; }
-};
+// class Dog : public Animal {
+//   public:
+//     void sound(int x) { cout << "Bark" << endl; }
+// };
+
+// int main() {
+//     Animal *a = new Dog();
+//     a->sound();
+//     return 0;
+// }
 
 int main() {
-    Animal *a = new Dog();
-    a->sound();
+    try {
+        cout << 10 / 0;
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << '\n';
+    }
     return 0;
 }

@@ -1,0 +1,84 @@
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <string>
+using namespace std;
+
+class Solution {
+  public:
+    bool willMulOverflow(int a, int b = 10) {
+        if (a == 0 || b == 0)
+            return false;
+        if (a > 0 && b > 0 && a > INT_MAX / b)
+            return true;
+        if (a < 0 && b < 0 && a < INT_MAX / b)
+            return true;
+        if (a > 0 && b < 0 && b < INT_MIN / a)
+            return true;
+        if (a < 0 && b > 0 && a < INT_MIN / b)
+            return true;
+        return false;
+    }
+
+    int myAtoi(string s) {
+        string temp = "";
+        bool string_start = false, is_negative = false;
+        for (char i : s) {
+            if (i == ' ') {
+                continue;
+            } else if (i == '-' && string_start == false) {
+                string_start = true;
+                is_negative = true;
+            } else if (i == '+' && string_start == false) {
+                string_start = true;
+                continue;
+            } else if (i == '0' || i == '1' || i == '2' || i == '3' ||
+                       i == '4' || i == '5' || i == '6' || i == '7' ||
+                       i == '8' || i == '9') {
+                string_start = true;
+                temp += i;
+            } else {
+                break;
+            }
+        }
+        // cout << temp << endl;
+        int answer = 0;
+        for (char i : temp) {
+            if (willMulOverflow(answer, 10)) {
+                answer = -2147483648;
+            } else {
+                answer *= 10;
+                answer += i - 48;
+            }
+        }
+
+        if (is_negative) {
+            answer *= -1;
+        }
+        return answer;
+    }
+};
+
+int main() {
+    // string s;
+    // cin >> s;
+    // Solution solution;
+    // cout << solution.myAtoi(s);
+
+    // string s = "43";
+    // string s = " -042";
+    // string s = "1337c0d3";
+    // string s = "0-1";
+    Solution solution;
+    cout << solution.myAtoi("43") << endl;
+    cout << solution.myAtoi(" -042") << endl;
+    cout << solution.myAtoi("1337c0d3") << endl;
+    cout << solution.myAtoi("0-1") << endl;
+    cout << solution.myAtoi("-91283472332") << endl;
+    cout << solution.myAtoi("+1") << endl;
+    cout << solution.myAtoi("+-12") << endl;
+    cout << solution.myAtoi("-+12") << endl;
+    // cout << solution.myAtoi("-+12") << endl;
+
+    return 0;
+}
