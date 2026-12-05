@@ -157,10 +157,12 @@ using namespace std;
 // }
 
 int main() {
-    try {
-        cout << 10 / 0;
-    } catch (const std::exception &e) {
-        std::cerr << e.what() << '\n';
-    }
+    // try {
+    //     cout << 10 / 0;
+    // } catch (const std::exception &e) {
+    //     std::cerr << e.what() << '\n';
+    // }
+    char x = 'b'-1;
+    cout << x;
     return 0;
 }

@@ -30,29 +30,18 @@ class Solution {
   public:
     string resultingString(string s) {
         Stack stack;
-        for (int i = 0; i < s.length(); i++) {
+        for (char i : s) {
             if (stack.isEmpty()) {
-                stack.push(s[i]);
-            } else if (s[i] == 'a') {
-                if (stack.result().back() == 'z' || stack.pop() - 1 == s[i]) {
-                    stack.pop();
-
-                } else {
-                    stack.push(s[i]);
-                }
-            } else if (s[i] == 'z') {
-                if (stack.peek() == 'a' || stack.peek() + 1 == s[i]) {
-                    stack.pop();
-
-                } else {
-                    stack.push(s[i]);
-                }
+                stack.push(i);
             } else {
-                if (stack.peek() + 1 == s[i] || stack.peek() - 1 == s[i]) {
+                // cout << stack.peek() << endl;
+                if (i == 'a' && stack.peek() == 'z' ||
+                    i == 'z' && stack.peek() == 'a') {
                     stack.pop();
-
+                } else if (i + 1 == stack.peek() || i - 1 == stack.peek()) {
+                    stack.pop();
                 } else {
-                    stack.push(s[i]);
+                    stack.push(i);
                 }
             }
         }
@@ -63,9 +52,9 @@ class Solution {
 
 int main() {
     Solution solution;
-    // cout << solution.resultingString("abc") << endl;
-    // cout << solution.resultingString("adcb") << endl;
-    // cout << solution.resultingString("zadb") << endl;
+    cout << solution.resultingString("abc") << endl;
+    cout << solution.resultingString("adcb") << endl;
+    cout << solution.resultingString("zadb") << endl;
     cout << solution.resultingString("bcda") << endl;
     return 0;
 }
