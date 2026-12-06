@@ -11,16 +11,18 @@ class Solution {
             vector<int> i_temp = pairs[i];
             for (int j = i + 1; j < pairs.size(); j++) {
                 vector<int> j_temp = pairs[j];
-                if (i_temp[0] == j_temp[1]) {
+                if (i_temp[1] == j_temp[0]) {
                     result.push_back(pairs[i]);
                     result.push_back(pairs[j]);
+                    cout << "hit first if loop" << endl;
                     break;
                 } else {
                     sort(i_temp.begin(), i_temp.end());
-                    sort(j_temp.begin(), j_temp.end());
-                    if (i_temp[0] == j_temp[1]) {
+                    // sort(j_temp.begin(), j_temp.end());
+                    if (i_temp[1] == j_temp[0]) {
                         result.push_back(pairs[i]);
                         result.push_back(pairs[j]);
+                        cout << "hit sorted if loop" << endl;
                         break;
                     }
                 }
