@@ -28,6 +28,13 @@ class Solution {
                 }
             }
         }
+        for (const auto &row : result) {
+            cout << "[";
+            for (auto col : row) {
+                cout << col << " ";
+            }
+            cout << "] ";
+        }
         return result;
     }
 };
@@ -35,14 +42,6 @@ class Solution {
 int main() {
     Solution solution;
     vector<vector<int>> pairs = {{5, 1}, {4, 5}, {11, 9}, {9, 4}};
-    vector<vector<int>> answer =
-        solution.validArrangement(pairs); // [11,9],[9,4],[4,5],[5,1]
-    for (const auto &row : answer) {
-        cout << "[";
-        for (auto col : row) {
-            cout << col << " ";
-        }
-        cout << "] ";
-    }
+    solution.validArrangement(pairs); // [11,9],[9,4],[4,5],[5,1]
     return 0;
 }
