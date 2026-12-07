@@ -1,4 +1,2 @@
- if (i == 'a' && stack.peek() == 'z' ||
-                    i == 'z' && stack.peek() == 'a') {
-                    stack.pop();
-                } else
+
+                                 {5, 0}, {0, 7}, {8, 0}, {7, 8}};
