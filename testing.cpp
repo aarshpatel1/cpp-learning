@@ -162,7 +162,11 @@ int main() {
     // } catch (const std::exception &e) {
     //     std::cerr << e.what() << '\n';
     // }
-    char x = 'b'-1;
-    cout << x;
+    // char x = 'b'-1;
+    // cout << x;
+
+    double x = 10.2, y=-11.6 ;
+    double z=abs(x+y);
+    cout << z << endl;
     return 0;
 }

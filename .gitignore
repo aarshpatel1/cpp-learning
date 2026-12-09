@@ -68,3 +68,6 @@ Testing/
 .cache/
 
 temp/
+
+# code runner extension in vscode cache
+tempCodeRunnerFile.cpp
