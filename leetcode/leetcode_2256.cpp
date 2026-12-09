@@ -7,47 +7,27 @@ using namespace std;
 class Solution {
   public:
     int minimumAverageDifference(vector<int> &nums) {
-        int min_index = -1;
-        double min_difference = INT_MAX;
+        long long int min_index = -1;
+        long long int min_difference = INT_MAX;
         long long int i, j;
-        double sum = accumulate(nums.begin(), nums.end(), 0);
-        // double average = 0;
-        long long int difference = 0;
+        long long int sum = accumulate(nums.begin(), nums.end(), 0LL);
+        long long int running_sum = 0;
         for (i = 0; i < nums.size(); i++) {
-            long long int average = 0;
-            for (j = 0; j <= i; j++) {
-                average += nums[j];
-            }
-            average = abs(average / (i + 1));
-            // average = abs((average * i + nums[i]) / (i + 1));
-            long long int difference = 0;
-            for (j = i + 1; j < nums.size(); j++) {
-                // cout << nums[j] << " + ";
-                difference += nums[j];
-            }
-            // cout << " = " << difference << " ";
-            // cout << difference << "/ " << j - i - 1 << " = ";
-            if (j - i - 1 <= 0) {
+            running_sum += nums[i];
+            long long int average = abs(running_sum / (i + 1));
+            sum -= nums[i];
+            long long int difference = sum;
+            if ((nums.size() - i - 1) <= 0) {
                 difference = 0;
             } else {
-                difference = abs(difference / (j - i - 1));
+                difference = abs(difference) / (nums.size() - i - 1);
             }
-            // if ((nums.size() - i - 1) <= 0) {
-            //     difference = 0;
-            // } else {
-            //     difference = (sum - average * (i + 1)) / (nums.size() - i - 1);
-            // }
-            int average_difference = abs(average - difference);
-            cout << "| " << average << " - " << difference << " | = " << average_difference << endl;
-            // cout << "min_difference: " << min_difference << endl;
-            // cout << "average_difference: " << average_difference << endl;
+            long long int average_difference = abs(average - difference);
+            // cout << "| " << average << " - " << difference << " | = " << average_difference << endl;
             if (min_difference > average_difference) {
                 min_difference = average_difference;
-                // cout << "min_difference: " << min_difference << endl;
                 min_index = i;
-                // cout << "min_index: " << min_index << endl;
             }
-            // cout << endl;
         }
         cout << "min_index: " << min_index << endl;
         return min_index;
