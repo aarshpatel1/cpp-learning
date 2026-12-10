@@ -71,3 +71,7 @@ temp/
 
 # code runner extension in vscode cache
 tempCodeRunnerFile.cpp
+
+
+# clion
+.idea/
