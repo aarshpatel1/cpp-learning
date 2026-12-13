@@ -5,24 +5,31 @@ class Solution {
   public:
     int longestValidParentheses(std::string s) {
         std::stack<int> brackets;
-        int current_count = 0, max_count = 0;
+        std::stack<int> temp;
+        int temp_count = 0;
+        int bracket_count = 0;
         for (int i = 0; i < s.length(); i++) {
             if (s[i] == '(') {
-                brackets.push(s[i]);
-            } else if (s[i] == ')' && !brackets.empty() && brackets.top() == '(') {
-                brackets.pop();
-                std::cout << "popped pair ()" << std::endl;
-                current_count += 2;
-            } else {
-                if (max_count < current_count) {
-                    max_count = current_count;
+                temp.push(s[i]);
+            } else if (s[i] == ')' && !temp.empty() && temp.top() == '(') {
+                temp.pop();
+                temp_count += 2;
+                if (temp.empty()) {
+                    brackets.push('(');
+                    brackets.push(')');
+                    temp_count = 0;
+                } else if (temp.size() > brackets.size() || temp_count > brackets.size()) {
+                    brackets.push('(');
+                    brackets.push(')');
+                } else {
                 }
-                current_count = 0;
             }
         }
 
-        std::cout << max_count << std::endl;
-        return max_count;
+        std::cout << "temp size: " << temp.size() << std::endl;
+        std::cout << "temp count: " << temp_count << std::endl;
+        std::cout << "brackets size: " << brackets.size() << std::endl;
+        return 0;
     }
 };
 
@@ -31,6 +38,7 @@ int main() {
     // solution.longestValidParentheses("(()");
     // solution.longestValidParentheses(")()())");
     // solution.longestValidParentheses("");
-    solution.longestValidParentheses("()(()");
+    // solution.longestValidParentheses("()(()");
+    solution.longestValidParentheses("()(())");
     return 0;
 }
