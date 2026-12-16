@@ -55,12 +55,21 @@ class Solution {
             } else if (i == ')' && stack.peek() == '(') {
                 stack.pop();
                 temp += "()";
-            } else {
-                if (result.length() < temp.length()) {
+                if (stack.isEmpty() && result == "") {
                     result = temp;
                     temp = "";
-                } 
-                
+                } else if (stack.isEmpty() && result != "") {
+                    if (result.length() < temp.length()) {
+                        result += temp;//
+                        temp = "";
+                    } else {
+                        result+=temp;
+                    }
+                } else if (result.length() < temp.length()) {
+                    result = temp;
+                    temp="";
+                } else {
+                }
             }
         }
 
