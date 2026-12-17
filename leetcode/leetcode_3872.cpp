@@ -22,9 +22,11 @@ class Solution {
         int difference = nums[1] - nums[0];
         if (difference == 0) {
             difference = nums[2] - nums[1];
-            nums[0] = nums[1] - difference;
-            is_replaced = true;
-            display_vector(nums);
+            if (difference != 0) {
+                nums[0] = nums[1] - difference;
+                is_replaced = true;
+                display_vector(nums);
+            }
         }
 
         for (int i = 0; i < nums.size() - 1; i++) {
@@ -54,7 +56,8 @@ int main() {
     Solution solution;
     // std::vector<int> nums = {9, 7, 5, 10, 1};
     // std::vector<int> nums = {1, 2, 6, 7};
-    std::vector<int> nums = {1, 1, 2, 3};
+    // std::vector<int> nums = {1, 1, 2, 3};
+    std::vector<int> nums = {1, 1, 1, 2};
     solution.longestArithmetic(nums);
     return 0;
 }
