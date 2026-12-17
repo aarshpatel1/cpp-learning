@@ -165,8 +165,16 @@ int main() {
     // char x = 'b'-1;
     // cout << x;
 
-    double x = 10.2, y=-11.6 ;
-    double z=abs(x+y);
-    cout << z << endl;
+    // double x = 10.2, y=-11.6;
+    // double z = abs(x + y);
+    // cout << z << endl;
+
+    map<int, int> demo_map;
+    demo_map[1] = 12;
+    demo_map[2] = 32;
+    demo_map[1] += 22;
+    demo_map[1] = 22;
+    cout << demo_map[1] << endl;
+
     return 0;
 }
