@@ -75,9 +75,10 @@ int main() {
     Solution solution;
     // std::vector<int> nums = {9, 7, 5, 10, 1};
     // std::vector<int> nums = {1, 2, 6, 7};
-    std::vector<int> nums = {1, 1, 2, 3};
+    // std::vector<int> nums = {1, 1, 2, 3};
     // std::vector<int> nums = {1, 1, 1, 2};
     // std::vector<int> nums = {1, 1, 2, 1};
+    std::vector<int> nums = {1, 1, 3, 4};
     solution.longestArithmetic(nums);
     return 0;
 }

@@ -1,3 +1,4 @@
+#include "testing_header.h"
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -169,12 +170,34 @@ int main() {
     // double z = abs(x + y);
     // cout << z << endl;
 
-    map<int, int> demo_map;
-    demo_map[1] = 12;
-    demo_map[2] = 32;
-    demo_map[1] += 22;
-    demo_map[1] = 22;
-    cout << demo_map[1] << endl;
+    // map<int, int> demo_map;
+    // demo_map[1] = 12;
+    // demo_map[2] = 32;
+    // demo_map[1] += 22;
+    // demo_map[1] = 22;
+    // cout << demo_map[1] << endl;
+
+    // cout << add(4,6) << endl; // add() function from testing_header.cpp
+
+    // int a = 6;
+    // float b = 6.0f;
+
+    // if (a == b) {
+    //     std::cout << "int 6 and float 6.0f are SAME" << std::endl;
+    // } else {
+    //     std::cout << "int 6 and float 6.0f are NOT SAME" << std::endl;
+    // }
+
+    // float d = (2-1)/(4-1);
+    // float d = 1 / 3;
+    // float d = 1.0f / 3;
+    // std::cout << d << std::endl;
+
+    // int a = 5 - (-2);
+    // std::cout << a << std::endl;
+
+    int x = 0 / 3;
+    std::cout << x << std::endl;
 
     return 0;
 }
