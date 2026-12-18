@@ -52,7 +52,7 @@ class Solution {
             }
         }
 
-        d=nums[1]-nums[0];
+        d = nums[1] - nums[0];
 
         std::cout << "modified ";
         display_vector(nums);
@@ -67,7 +67,9 @@ class Solution {
                     count++;
                 } else {
                     is_replaced = false;
-                    max_count = count;
+                    if (max_count < count) {
+                        max_count = count;
+                    }
                     count = 1;
                 }
             }
@@ -96,7 +98,7 @@ int main() {
     // std::vector<int> nums = {1, 1, 2, 4};
     // std::vector<int> nums = {1, 1, 4, 5};
     // std::vector<int> nums = {1, 1, 5, 4}; // 3
-    std::vector<int> nums = {5307,33937,67014,63692,53076,39756,62469,46931}; // 3
+    std::vector<int> nums = {5307, 33937, 67014, 63692, 53076, 39756, 62469, 46931}; // 3
     solution.longestArithmetic(nums);
     return 0;
 }
