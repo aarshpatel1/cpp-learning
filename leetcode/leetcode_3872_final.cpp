@@ -48,6 +48,7 @@ class Solution {
                 is_replaced = true;
             } else {
                 nums[0] = a0;
+                is_replaced = true;
             }
         }
 
