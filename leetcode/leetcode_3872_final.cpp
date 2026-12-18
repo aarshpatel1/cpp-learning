@@ -9,7 +9,7 @@ class Solution {
         int max_value = INT_MIN;
         int max_key = 0;
         for (const auto [first, second] : differences) {
-            if (max_value < second) {
+            if (max_value <= second) {
                 max_value = second;
                 max_key = first;
             }
@@ -32,7 +32,7 @@ class Solution {
         differences[nums[2] - nums[1]] += 1;
         differences[nums.back() - nums.at(nums.size() - 2)] += 1;
 
-        int temp = float(nums.back() - nums[0]) / (nums.size() - 1);
+        float temp = float(nums.back() - nums[0]) / (nums.size() - 1);
         differences[temp] += 1;
 
         display_unordered_map(differences);
@@ -52,6 +52,11 @@ class Solution {
             }
         }
 
+        d=nums[1]-nums[0];
+
+        std::cout << "modified ";
+        display_vector(nums);
+
         for (int i = 0; i < nums.size() - 1; i++) {
             if (nums[i + 1] - nums[i] == d) {
                 count++;
@@ -63,11 +68,12 @@ class Solution {
                 } else {
                     is_replaced = false;
                     max_count = count;
-                    count = 0;
+                    count = 1;
                 }
             }
         }
 
+        std::cout << "final ";
         display_vector(nums);
 
         if (max_count < count) {
@@ -87,7 +93,10 @@ int main() {
     // std::vector<int> nums = {1, 1, 1, 2};
     // std::vector<int> nums = {1, 1, 2, 1};
     // std::vector<int> nums = {1, 1, 3, 4};
-    std::vector<int> nums = {1, 1, 2, 4};
+    // std::vector<int> nums = {1, 1, 2, 4};
+    // std::vector<int> nums = {1, 1, 4, 5};
+    // std::vector<int> nums = {1, 1, 5, 4}; // 3
+    std::vector<int> nums = {5307,33937,67014,63692,53076,39756,62469,46931}; // 3
     solution.longestArithmetic(nums);
     return 0;
 }
