@@ -5,15 +5,28 @@
 class Solution {
   public:
     bool isPrefixString(std::string s, std::vector<std::string> &words) {
-        if (s.length() < words[0].length()) {
+        std::string combine_words, temp_combined_words;
+        for (const auto i : words) {
+            if (combine_words.length() < s.length()) {
+                temp_combined_words += i;
+                if (s.length() < temp_combined_words.length()) {
+                    break;
+                } else {
+                    combine_words = temp_combined_words;
+                }
+            } else {
+                break;
+            }
+        }
+
+        std::cout << "combine_words: " << combine_words << std::endl;
+        std::cout << "original string: " << s << std::endl;
+
+        if (s.length() > combine_words.length()) {
             std::cout << "false" << std::endl;
             return false;
         }
-        std::string combine_words;
-        for (const auto i : words) {
-            combine_words += i;
-        }
-        std::cout << "combine_words: " << combine_words << std::endl;
+
         int count = 0;
         for (int i = 0; i < s.length(); i++) {
             if (s[i] == combine_words[i]) {
@@ -35,8 +48,8 @@ class Solution {
 int main() {
     Solution solution;
 
-    // std::string s = "iloveleetcode"; // true
-    // std::vector<std::string> words = {"i", "love", "leetcode", "apples"};
+    std::string s = "iloveleetcode"; // true
+    std::vector<std::string> words = {"i", "love", "leetcode", "apples"};
 
     // std::string s = "iloveleetcode"; // false
     // std::vector<std::string> words = {"apples", "i", "love", "leetcode"};
@@ -44,8 +57,8 @@ int main() {
     // std::string s = "a"; // false
     // std::vector<std::string> words = {"aa", "aaaa", "banana"};
 
-    std::string s = "aaa"; // false
-    std::vector<std::string> words = {"aa", "aaa", "fjaklfj"};
+    // std::string s = "aaa"; // false
+    // std::vector<std::string> words = {"aa", "aaa", "fjaklfj"};
 
     solution.isPrefixString(s, words);
     return 0;
