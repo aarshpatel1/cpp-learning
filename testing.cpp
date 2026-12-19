@@ -196,8 +196,10 @@ int main() {
     // int a = 5 - (-2);
     // std::cout << a << std::endl;
 
-    int x = 0 / 3;
-    std::cout << x << std::endl;
+    // int x = 0 / 3;
+    // std::cout << x << std::endl;
+
+    std::cout << (1 - 4) / (4 - 1) <<endl;
 
     return 0;
 }
