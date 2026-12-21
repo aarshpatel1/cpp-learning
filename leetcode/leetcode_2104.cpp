@@ -9,8 +9,8 @@ class Solution {
     std::pair<long long, long long> find_min_max(std::vector<int> &nums, int start, int end) {
         std::pair<long long, long long> min_max_pair;
         display_vector_range(nums, start, end);
-        min_max_pair.first = nums[0];
-        min_max_pair.second = nums[0];
+        min_max_pair.first = nums[start];
+        min_max_pair.second = nums[start];
         for (int i = start; i <= end; i++) {
             std::cout << nums[i] << " ";
             if (min_max_pair.second <= nums[i]) {
@@ -29,10 +29,11 @@ class Solution {
         int end = start + window;
         long long range_sum = 0;
         while (window != nums.size()) {
-            for (int i = end; i < nums.size(); i++) {
+            while (end < nums.size()) {
                 std::pair<long long, long long> difference = find_min_max(nums, start, end);
-                std::cout << "difference: " << difference.second << " - " << difference.first << std::endl;
-                range_sum += difference.second - difference.first;
+                long long d = difference.second - difference.first;
+                std::cout << "difference: " << difference.second << " - " << difference.first << " = " << d<< std::endl;
+                range_sum += d;
                 start++;
                 end += window;
             }
@@ -48,7 +49,9 @@ class Solution {
 
 int main() {
     Solution solution;
-    std::vector<int> nums = {1, 2, 3};
+    // std::vector<int> nums = {1, 2, 3}; // 4
+    // std::vector<int> nums = {1, 3, 3}; // 4
+    std::vector<int> nums = {4, -2, -3, 4, 1}; // 59
     solution.subArrayRanges(nums);
     return 0;
 }
