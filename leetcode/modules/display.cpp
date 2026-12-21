@@ -12,6 +12,15 @@ void display_vector(std::vector<T> &v) {
     std::cout << std::endl;
 }
 
+template <typename T>
+void display_vector_range(std::vector<T> &v, int start, int end) {
+    std::cout << "vector: ";
+    for (int i = start; i <= end; i++) {
+        std::cout << v[i] << " ";
+    }
+    std::cout << std::endl;
+}
+
 template <typename T, typename S>
 void display_map(std::map<int, int> &m) {
     std::cout << "map: " << std::endl;
