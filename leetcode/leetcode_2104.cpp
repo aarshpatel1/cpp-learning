@@ -50,12 +50,12 @@
 
 class Solution {
   public:
-    int max_number_sum = 0;
-    int min_number_sum = 0;
+    long long max_number_sum = 0;
+    long long min_number_sum = 0;
 
     void add_min_max_sum(std::vector<int> &nums, int start, int end) {
-        int min_num = nums[start];
-        int max_num = nums[end];
+        long long min_num = nums[start];
+        long long max_num = nums[end];
         for (int i = start; i <= end; i++) {
             if (max_num < nums[i]) {
                 max_num = nums[i];
@@ -85,7 +85,6 @@ class Solution {
         return max_number_sum - min_number_sum;
     }
 };
-
 
 int main() {
     Solution solution;
