@@ -30,8 +30,6 @@ class Difference {
             int d = nums[i + 1] - nums[i];
             differences[d] += 1;
         }
-        std::cout << "added differences: " << std::endl;
-        display_unordered_map(differences);
     }
     int map_max() {
         int max_value = INT_MIN;
@@ -46,7 +44,6 @@ class Difference {
         display_unordered_map(differences);
         return max_key;
     }
-
     bool hasDuplicateValues() {
         std::unordered_set<int> seenValues;
         for (const auto &[key, value] : differences) {
@@ -57,7 +54,6 @@ class Difference {
         return false;
     }
 };
-
 class Solution {
   public:
     int longestArithmetic(std::vector<int> &nums) {
@@ -75,16 +71,18 @@ class Solution {
         int d = diff.map_max();
         std::cout << "initial difference: " << d << std::endl;
 
+        // cross-check
         if (diff.hasDuplicateValues()) {
-            // cross-check
+            std::cout << "d after checking duplicate values: " << d << std::endl;
             if (nums[1] - nums[0] != nums.back() - nums.at(nums.size() - 2)) {
-                std::cout << "(" << nums.back() << " - " << nums[0] << ") / (" << nums.size() << " - 1)" << std::endl;
-                int temp = (nums.back() - nums[0]) / (nums.size() - 1);
+                // std::cout << "(" << nums.back() << " - " << nums[0] << ") / (" << nums.size() << " - 1)" << std::endl;
+                int temp = float(nums.back() - nums[0]) / (nums.size() - 1);
                 std::cout << "temp: " << temp << std::endl;
                 diff.differences[temp] += 1;
                 d = diff.map_max();
                 std::cout << "final d: " << d << std::endl;
             }
+            std::cout << "d after checking duplicate values: " << d << std::endl;
         }
 
         int a0 = nums[1] - d;
@@ -109,10 +107,12 @@ class Solution {
                     count++;
                 } else {
                     is_replaced = false;
+                    nums[i + 1] = nums[i] + d;
+                    i--;
                     if (max_count < count) {
                         max_count = count;
                     }
-                    count = 1;
+                    count = 0;
                 }
             }
         }
@@ -138,12 +138,12 @@ int main() {
     // std::vector<int> nums = {1, 1, 2, 1}; // 4
     // std::vector<int> nums = {1, 1, 3, 4}; // 4
     // std::vector<int> nums = {1, 1, 2, 4}; // 3
-    // std::vector<int> nums = {1, 1, 4, 5}; // 3
+    std::vector<int> nums = {1, 1, 4, 5}; // 3
     // std::vector<int> nums = {1, 1, 5, 4}; // 3
     // std::vector<int> nums = {5307, 33937, 67014, 63692, 53076, 39756, 62469, 46931}; // 3
     // std::vector<int> nums = {90033, 1535, 13037, 24539, 842}; // 4
     // std::vector<int> nums = {4, 1, 2, 1}; // 4
-    std::vector<int> nums = {19334, 19334, 24488, 58213, 19334, 19334, 19334, 19334, 19334, 19334}; // 7
+    // std::vector<int> nums = {19334, 19334, 24488, 58213, 19334, 19334, 19334, 19334, 19334, 19334}; // 7
     solution.longestArithmetic(nums);
     return 0;
 }
