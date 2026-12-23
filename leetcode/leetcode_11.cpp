@@ -8,9 +8,7 @@ public:
     int max_area = 0;
     int current_area = 0;
     for (int i = 0, j = height.size() - 1; i < height.size();) {
-      std::cout << "current_area = std::min(" << height[i] << ", " << height[j] << ") * (" << j << " - " << i << ") = ";
       current_area = std::min(height[i], height[j]) * (j - i);
-      std::cout << current_area << std::endl;
       if (current_area > max_area) {
         max_area = current_area;
       }
