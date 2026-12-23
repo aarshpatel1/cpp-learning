@@ -5,34 +5,41 @@
 
 template <typename T>
 void display_vector(std::vector<T> &v) {
-    std::cout << "vector: " << std::endl;
-    for (const auto i : v) {
-        std::cout << i << " ";
-    }
-    std::cout << std::endl;
+  std::cout << "vector: " << std::endl;
+  for (const auto i : v) {
+    std::cout << i << " ";
+  }
+  std::cout << std::endl;
 }
 
 template <typename T>
 void display_vector_range(std::vector<T> &v, int start, int end) {
-    std::cout << "vector: ";
-    for (int i = start; i <= end; i++) {
-        std::cout << v[i] << " ";
-    }
-    std::cout << std::endl;
+  std::cout << "vector: ";
+  for (int i = start; i <= end; i++) {
+    std::cout << v[i] << " ";
+  }
+  std::cout << std::endl;
 }
 
 template <typename T, typename S>
-void display_map(std::map<int, int> &m) {
-    std::cout << "map: " << std::endl;
-    for (const auto [first, second] : m) {
-        std::cout << first << ": " << second << std::endl;
-    }
+void display_map(std::map<T, S> &m) {
+  std::cout << "map: " << std::endl;
+  for (const auto [first, second] : m) {
+    std::cout << first << ": " << second << std::endl;
+  }
 }
 
 template <typename T, typename S>
 void display_unordered_map(std::unordered_map<T, S> &m) {
-    std::cout << "map: " << std::endl;
-    for (const auto [first, second] : m) {
-        std::cout << first << ": " << second << std::endl;
-    }
+  std::cout << "map: " << std::endl;
+  for (const auto [first, second] : m) {
+    std::cout << first << ": " << second << std::endl;
+  }
+}
+
+template <typename T, typename S>
+void display_vector_pair(std::vector<std::pair<T, S>> v) {
+  for (const auto [key, value] : v) {
+    std::cout << key << ": " << value << std::endl;
+  }
 }
