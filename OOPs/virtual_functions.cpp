@@ -25,7 +25,7 @@ public:
         std::cout << "Start Mercedes Car" << std::endl;
     }
 
-    void stop() {
+    void stop() override {
         std::cout << "Stop Mercedes Car" << std::endl;
     }
 };
