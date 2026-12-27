@@ -1,7 +1,6 @@
 #include "modules/display.cpp"
 #include <iostream>
 #include <string>
-#include <unordered_map>
 
 class Solution {
 public:
@@ -16,23 +15,23 @@ public:
     std::string intToRoman(int num) {
         int digits = 1;
         int temp = num;
-        std::unordered_multimap<int, int> division;
+        std::vector<std::pair<int, int>> division;
         while (temp > 0) {
-            division.insert({temp % 10, digits});
+            division.push_back({temp % 10, digits});
             digits *= 10;
             temp /= 10;
         }
-        display_unordered_multimap(division);
+        display_vector_pair(division);
         std::string answer = "";
-        for (const auto [first, second]: division) {
-            if (second >= 1000) {
-                answer += addRoman(first, 'M');
-            } else if (second >= 100) {
-                int new_first = first;
+        for (int i =division.size()-1; i>=0; i--) {
+            if (division[i].second >= 1000) {
+                answer += addRoman(division[i].first, 'M');
+            } else if (division[i].second >= 100) {
+                int new_first = division[i].first;
                 if (new_first == 9) {
                     answer += "CM";
                 } else if (new_first == 4) {
-                    answer += "XD";
+                    answer += "CD";
                 } else if (new_first >= 5) {
                     answer += 'D';
                     new_first -= 5;
@@ -40,8 +39,8 @@ public:
                 } else {
                     answer += addRoman(new_first, 'C');
                 }
-            } else if (second >= 10) {
-                int new_first = first;
+            } else if (division[i].second >= 10) {
+                int new_first = division[i].first;
                 if (new_first == 9) {
                     answer += "XC";
                 } else if (new_first == 4) {
@@ -53,8 +52,8 @@ public:
                 } else {
                     answer += addRoman(new_first, 'X');
                 }
-            } else if (second >= 1) {
-                int new_first = first;
+            } else if (division[i].second >= 1) {
+                int new_first = division[i].first;
                 if (new_first == 9) {
                     answer += "IX";
                 } else if (new_first == 4) {
@@ -75,9 +74,9 @@ public:
 
 int main() {
     Solution solution;
-    // solution.intToRoman(3749);
-    // solution.intToRoman(58);
-    // solution.intToRoman(1994);
-    solution.intToRoman(121);
+    // solution.intToRoman(3749); // MMMDCCXLIX
+    // solution.intToRoman(58); // LVIII
+    // solution.intToRoman(1994); // MCMXCIV
+    solution.intToRoman(121); // CXXI
     return 0;
 }
