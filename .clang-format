@@ -1,7 +1,7 @@
 ---
 Language: Cpp
 BasedOnStyle: LLVM
-IndentWidth: 2
+IndentWidth: 4
 BreakBeforeBraces: Attach
 ColumnLimit: 0
 ...
