@@ -5,7 +5,9 @@ class Solution {
     int divide(int dividend, int divisor) {
         int original_dividend = dividend;
         int original_divisor = divisor;
+
         if (dividend == divisor) {
+            std::cout << "direct return 1 block executed" << std::endl;
             std::cout << original_dividend << " / " << original_divisor << "\tresult: " << 1 << std::endl;
             return 1;
         }
@@ -26,15 +28,24 @@ class Solution {
         }
 
         int count = 0;
-        if ((dividend < 0 && divisor > 0) || (dividend > 0 && divisor < 0)) {
+        if ((dividend < 0 && divisor > 0)) {
+            std::cout << "dividend is negative" << std::endl;
+            count++;
+            while (dividend <= 0) {
+                dividend += divisor;
+                count--;
+            }
+        } else if (dividend > 0 && divisor < 0) {
+            std::cout << "divisor is negative" << std::endl;
             count++;
             while (dividend >= 0) {
                 dividend += divisor;
                 count--;
             }
         } else if (dividend < 0 && divisor < 0) {
-            while (dividend > divisor) {
-                dividend += divisor;
+            std::cout << "both are negative"<< std::endl;
+            while (dividend < divisor) {
+                dividend -= divisor;
                 count++;
             }
         } else {
@@ -44,7 +55,7 @@ class Solution {
             }
         }
 
-        std::cout << original_dividend << " / " << original_divisor << "\tresult: " << count << std::endl;
+        std::cout << original_dividend << " / " << original_divisor << "\tfinal result: " << count << std::endl;
         return count;
     }
 };
@@ -52,7 +63,7 @@ class Solution {
 int main() {
     Solution solution;
     // solution.divide(10, 3);           // 3
-    // solution.divide(7, -3);           //-2
+    solution.divide(7, -3); //-2
     // solution.divide(-2147483648, -1); // 2147483647
     // solution.divide(2147483647, 1);   // 2147483647
     // solution.divide(-2147483648, 1);  //-2147483648
@@ -60,5 +71,7 @@ int main() {
     solution.divide(-2147483648, 2);  //-1073741824
     // solution.divide(2147483647, -2147483648); // 0
     solution.divide(-2147483648, 122481295);  //-17
+    solution.divide(10, -10);  //-1
+    solution.divide(-2147483648, -3); // 715827882
     return 0;
 }
