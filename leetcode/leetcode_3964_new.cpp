@@ -41,7 +41,7 @@ public:
                     pending_result = 0;
                 }
             } else {
-                if ((counter > lights[i]) ) {
+                if ((counter > lights[i])) {
                     std::cout << "continue lights 0: " << counter << std::endl;
                     int r = std::ceil(float(counter) / 3);
                     std::cout << "r: " << r << std::endl;
@@ -67,6 +67,12 @@ public:
             }
         }
 
+        if (counter != 0) {
+            result = std::ceil(float(counter) / 3);
+            std::cout << "counter result: " << result << std::endl;
+            return result;
+        }
+
         if (stack_of_lights.size() < result) {
             std::cout << "result stack: " << stack_of_lights.size() << std::endl;
             return stack_of_lights.size();
@@ -85,7 +91,8 @@ int main() {
     // std::vector<int> lights = {3, 0, 1}; // 0
     // std::vector<int> lights = {0, 0, 0, 1}; // 1
     // std::vector<int> lights = {0, 0, 0, 4, 1}; // 0
-    std::vector<int> lights = {0, 0, 0, 0, 0, 0, 1}; // 2
+    // std::vector<int> lights = {0, 0, 0, 0, 0, 0, 1}; // 2
+    std::vector<int> lights = {2, 0, 1, 0, 0, 0, 0}; // 1
     solution.minLights(lights);
     return 0;
 }
