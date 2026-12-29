@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <inttypes.h>
 #include <iostream>
 #include <numeric>
 #include <stack>
@@ -21,14 +22,9 @@ public:
             return result;
         }
 
-        int zeros = std::count(lights.begin(), lights.end(), 0);
-        if (zeros < sum) {
-            std::cout << "zeros are less than numbers: 0" << std::endl;
-            return 0;
-        }
-
         int pending_result = 0;
         int counter = 0;
+        int backup_light = 0;
         std::stack<int> stack_of_lights;
         for (int i = 0; i < lights.size(); i++) {
             if (lights[i] == 0) {
@@ -41,28 +37,25 @@ public:
                     pending_result = 0;
                 }
             } else {
-                if ((counter > lights[i])) {
-                    std::cout << "continue lights 0: " << counter << std::endl;
-                    int r = std::ceil(float(counter) / 3);
-                    std::cout << "r: " << r << std::endl;
-                    // while (r > 0) {
-                    //     stack_of_lights.pop();
-                    //     r--;
-                    // }
-                    result = r;
-                    std::cout << "with r result: " << result << std::endl;
-                }
-                counter = 0;
-                int temp = lights[i];
-                pending_result = lights[i];
-                while (temp > 0 && !stack_of_lights.empty()) {
-                    // if (stack_of_lights.top()==0) {
-                    stack_of_lights.pop();
-                    temp--;
-                    std::cout << "result: " << result << std::endl;
-                    // } else {
-                    //     break;
-                    // }
+                if (pending_result > lights[i]) {
+                    pending_result--;
+                    counter = 0;
+                } else {
+                    if ((counter > lights[i])) {
+                        std::cout << "continue lights 0: " << counter << std::endl;
+                        int r = std::ceil(float(counter) / 3);
+                        std::cout << "r: " << r << std::endl;
+                        result = r;
+                        std::cout << "with r result: " << result << std::endl;
+                    }
+                    counter = 0;
+                    int temp = lights[i];
+                    pending_result = lights[i];
+                    while (temp > 0 && !stack_of_lights.empty()) {
+                        stack_of_lights.pop();
+                        temp--;
+                        std::cout << "result: " << result << std::endl;
+                    }
                 }
             }
         }
@@ -93,6 +86,8 @@ int main() {
     // std::vector<int> lights = {0, 0, 0, 4, 1}; // 0
     // std::vector<int> lights = {0, 0, 0, 0, 0, 0, 1}; // 2
     std::vector<int> lights = {2, 0, 1, 0, 0, 0, 0}; // 1
+    // std::vector<int> lights = {3, 0, 0, 5, 0, 0, 1, 0, 0, 0}; // 1
+    // std::vector<int> lights = {0, 6, 1, 0, 0, 0}; // 0 THE LARGEST NUMBER SHOULD BE CONSIDERED
     solution.minLights(lights);
     return 0;
 }
