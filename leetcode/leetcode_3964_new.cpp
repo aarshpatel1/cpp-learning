@@ -34,25 +34,32 @@ public:
             if (lights[i] == 0) {
                 if (pending_result > 0) {
                     pending_result--;
+                    counter = 0;
                 } else {
                     counter++;
                     stack_of_lights.push(lights[i]);
                     pending_result = 0;
                 }
             } else {
-                if ((counter > lights[i]) && ((counter - lights[i]) > lights[i])) {
+                if ((counter > lights[i]) ) {
+                    std::cout << "continue lights 0: " << counter << std::endl;
                     int r = std::ceil(float(counter) / 3);
-                    while (r > 0) {
-                        stack_of_lights.pop();
-                        r--;
-                    }
+                    std::cout << "r: " << r << std::endl;
+                    // while (r > 0) {
+                    //     stack_of_lights.pop();
+                    //     r--;
+                    // }
+                    result = r;
+                    std::cout << "with r result: " << result << std::endl;
                 }
+                counter = 0;
                 int temp = lights[i];
                 pending_result = lights[i];
                 while (temp > 0 && !stack_of_lights.empty()) {
                     // if (stack_of_lights.top()==0) {
                     stack_of_lights.pop();
                     temp--;
+                    std::cout << "result: " << result << std::endl;
                     // } else {
                     //     break;
                     // }
@@ -60,8 +67,12 @@ public:
             }
         }
 
-        std::cout << "result: " << stack_of_lights.size() << std::endl;
-        return stack_of_lights.size();
+        if (stack_of_lights.size() < result) {
+            std::cout << "result stack: " << stack_of_lights.size() << std::endl;
+            return stack_of_lights.size();
+        }
+        std::cout << "final result: " << result << std::endl;
+        return result;
     }
 };
 
@@ -73,7 +84,8 @@ int main() {
     // std::vector<int> lights = {0, 0, 2}; // 0
     // std::vector<int> lights = {3, 0, 1}; // 0
     // std::vector<int> lights = {0, 0, 0, 1}; // 1
-    std::vector<int> lights = {0,0,0,4,1}; // 1
+    // std::vector<int> lights = {0, 0, 0, 4, 1}; // 0
+    std::vector<int> lights = {0, 0, 0, 0, 0, 0, 1}; // 2
     solution.minLights(lights);
     return 0;
 }
