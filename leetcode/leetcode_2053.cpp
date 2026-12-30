@@ -19,8 +19,8 @@ public:
         }
 
         if (dictionary.size() == arr.size()) {
-            std::cout << "answer: " << arr[0] << std::endl;
-            return arr[0];
+            std::cout << "answer: " << arr[k-1] << std::endl;
+            return arr[k-1];
         }
 
         for (auto it = dictionary.begin(); it != dictionary.end();) {
@@ -56,14 +56,17 @@ public:
 int main() {
     Solution solution;
 
-    std::vector<std::string> arr = {"d", "b", "c", "b", "c", "a"};
-    int k = 2;
+    // std::vector<std::string> arr = {"d", "b", "c", "b", "c", "a"};
+    // int k = 2;
 
     // std::vector<std::string> arr = {"aaa", "aa", "a"};
     // int k = 1;
 
     // std::vector<std::string> arr = {"a", "b", "a"};
     // int k = 3;
+
+    std::vector<std::string> arr = {"ki", "ci", "vs", "sjoxb"};
+    int k = 2;
 
     solution.kthDistinct(arr, k);
     return 0;
