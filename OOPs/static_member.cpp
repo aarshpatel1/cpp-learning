@@ -35,5 +35,9 @@ int main() {
     std::cout << "static data member (only accessible by Test class t2): " << t2.count << std::endl;
     std::cout << "static data member (only accessible by Test class): " << Test::count << std::endl;
     std::cout << "normal global variable: " << count << std::endl;
+
+    t1.count = 20;
+    std::cout << "static data member (only accessible by Test class t2): " << t2.count << std::endl;
+
     return 0;
 }
